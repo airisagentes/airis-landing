@@ -1,7 +1,27 @@
 {
   "slug": "pura-vida",
-  "titulo": { "antes": "Reservá tu", "clave": "mesa" },
+  "fondo": {
+    "img": "img/fondo.jpg",
+    "pos": "center"
+  },
+  "titulo": {
+    "antes": "Reservá tu",
+    "clave": "mesa"
+  },
   "subtitulo": "Página de prueba de la plantilla v3 conectada a Pura Vida.",
-  "stats": [ { "tipo": "dias" }, { "tipo": "rating" } ],
-  "personas": { "min": 1, "inicial": 2 }
+  "stats": [
+    {
+      "tipo": "dias"
+    },
+    {
+      "tipo": "rating"
+    }
+  ],
+  "personas": {
+    "min": 1,
+    "inicial": 2
+  },
+  "ubicacion": {
+    "titulo": "Dónde estamos"
+  }
 }

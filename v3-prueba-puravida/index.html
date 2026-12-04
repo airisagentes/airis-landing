@@ -275,6 +275,15 @@
   .toast.ver{opacity:1;transform:translate(-50%,0)}
   .banner-mock{position:sticky;top:0;z-index:80;background:#b26a00;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:8px}
   .cargando-pagina{min-height:60vh;display:grid;place-items:center}
+  /* Tema claro (fondo claro): sombras y contrastes adaptados */
+  body.claro .hero{text-shadow:none}
+  body.claro .hero .logo{filter:none}
+  body.claro .fondo::after{background:linear-gradient(180deg, rgba(var(--bg-rgb),.55) 0%, rgba(var(--bg-rgb),.78) 45%, rgba(var(--bg-rgb),.94) 100%)}
+  body.claro .card, body.claro .estrella, body.claro .menu, body.claro .local, body.claro .dato{box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  body.claro .sector .radio{border-color:rgba(0,0,0,.35);background:#fff}
+  body.claro .btn.marca:disabled{color:rgba(0,0,0,.35)}
+  body.claro .err-campo{color:var(--err)}
+  body.claro .modal .caja{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -588,8 +597,10 @@ async function cargarDatos(){
 
   const rooms = await sb(`rooms?restaurant_id=eq.${R.id}&active=eq.true&order=sort_order&select=slug,name,emoji,descripcion_fisica,closed_days,max_personas_por_reserva`);
   if(!rooms.length) throw new Error('El restaurante no tiene salones activos.');
-  SALONES = rooms.map(r => {
-    const extra = (C.salones || {})[r.slug] || {};
+  // Fotos por salón: primero por slug (contenido.salones), si no, por orden (contenido.fotos_salones)
+  SALONES = rooms.map((r, i) => {
+    const porOrden = (C.fotos_salones || [])[i];
+    const extra = (C.salones || {})[r.slug] || (porOrden ? { foto: porOrden } : {});
     return {
       slug: r.slug, nombre: extra.nombre || r.name, emoji: r.emoji || '🍽️',
       desc: extra.desc || r.descripcion_fisica || '', foto: extra.foto || null, pos: extra.pos || 'center',
@@ -615,9 +626,31 @@ async function cargarDatos(){
 /* ============================================================
    TEMA Y SECCIONES (todo sale de contenido.json + Supabase)
    ============================================================ */
+/* Sin "tema" en contenido.json, el tema sale de los colores de Supabase (los mismos del widget v2) */
+function temaDesdeSupabase(){
+  const t = {};
+  if(R.color_primario) t.brand = R.color_primario;
+  if(R.color_bg) t.bg = R.color_bg;
+  if(R.color_card){ t.surface = R.color_card; t.tile = R.color_card; }
+  if(R.color_texto_oscuro) t.text = R.color_texto_oscuro;
+  if(R.color_texto_medio) t.muted = R.color_texto_medio;
+  if(R.color_secundario) t.cream = R.color_secundario;
+  return t;
+}
+function esClaro(hex){
+  const rgb = hexRgb(hex); if(!rgb) return false;
+  const [r, g, b] = rgb.split(',').map(Number);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
+}
 function aplicarTema(){
-  const t = C.tema || {};
+  const t = C.tema || temaDesdeSupabase();
   const root = document.documentElement.style;
+  if(esClaro(t.bg)){
+    document.body.classList.add('claro');
+    if(!t.line) t.line = 'rgba(0,0,0,.09)';
+    if(!t.tile && t.surface) t.tile = t.surface;
+    if(!t.brand_ink) t.brand_ink = '#ffffff';
+  }
   const set = (v, val) => { if(val) root.setProperty(v, val); };
   const brand = t.brand || R.color_primario;
   set('--brand', brand); set('--brand-rgb', hexRgb(brand));
