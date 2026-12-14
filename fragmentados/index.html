@@ -912,14 +912,15 @@ async function confirmar(){
   const check = document.querySelector('.ok .check'), sub = document.querySelector('.ok .sub');
   if (st.okFinal){
     check.textContent = '✓'; check.classList.remove('mal'); check.classList.add('bien');
-    $('ok-titulo').textContent = '¡Reserva confirmada!';
-    sub.textContent = 'Te esperamos. Esta pantalla es tu confirmación.';
+    $('ok-titulo').textContent = '¡Reserva confirmada, te esperamos!';
+    sub.textContent = ''; sub.style.display = 'none';
     $('ok-resumen').innerHTML = `<span>A nombre de</span> ${esc(nombre)}<br><span>Sector</span> ${l.nombre}<br><span>Día</span> ${etiquetaDia(d, st.dia)} ${d.getDate()}/${d.getMonth() + 1} · ${st.hora} hs<br><span>Personas</span> ${st.pers}` +
-      (R.politicas ? `<br><br>${esc(R.politicas)}` : '') +
+      `<br><br>Recordá que tenemos una tolerancia de aproximadamente 30 minutos para respetar tu reserva.` +
       `<br><br>Si necesitás cancelar, lo hacés desde esta misma página en <a href="#" class="ok-gestion" onclick="abrirGestion();return false;">Gestionar o cancelar mi reserva</a>, con el teléfono con el que reservaste.`;
   } else {
     check.textContent = '✕'; check.classList.remove('bien'); check.classList.add('mal');
     $('ok-titulo').textContent = 'No pudimos confirmar la reserva';
+    sub.style.display = '';
     sub.textContent = (r && r.message) || 'Puede que ese horario se haya ocupado recién. Elegí otro o escribinos por WhatsApp.';
     $('ok-resumen').innerHTML = `<a class="pill-wa" target="_blank" rel="noopener" href="${esc(waLink('¡Hola Fragmentados! Intenté reservar desde la web y no pude. ¿Me ayudan?'))}">Escribinos por WhatsApp →</a>`;
   }
