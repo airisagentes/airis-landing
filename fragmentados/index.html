@@ -273,6 +273,9 @@
   .gestion .card{width:min(440px,100%);max-height:90vh;overflow:auto;position:relative}
   .gestion .cerrar{position:absolute;top:14px;right:16px;background:none;border:0;font-size:24px;color:var(--muted);line-height:1}
   .g-msg{margin-top:14px;font-size:14px;color:var(--muted)}
+  .ok .check.bien{background:rgba(46,160,67,.15);border-color:#2ea043;color:#3fb950}
+  .ok .check.mal{background:rgba(var(--brand-rgb),.14);border-color:var(--brand);color:var(--brand)}
+  .ok .ok-gestion{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -908,13 +911,14 @@ async function confirmar(){
   st.enviando = false; st.okFinal = !!(r && r.success); st.paso = 6;
   const check = document.querySelector('.ok .check'), sub = document.querySelector('.ok .sub');
   if (st.okFinal){
-    check.textContent = '✓';
+    check.textContent = '✓'; check.classList.remove('mal'); check.classList.add('bien');
     $('ok-titulo').textContent = '¡Reserva confirmada!';
-    sub.textContent = 'Te esperamos. Te llega la confirmación por WhatsApp.';
+    sub.textContent = 'Te esperamos. Esta pantalla es tu confirmación.';
     $('ok-resumen').innerHTML = `<span>A nombre de</span> ${esc(nombre)}<br><span>Sector</span> ${l.nombre}<br><span>Día</span> ${etiquetaDia(d, st.dia)} ${d.getDate()}/${d.getMonth() + 1} · ${st.hora} hs<br><span>Personas</span> ${st.pers}` +
-      (R.politicas ? `<br><br>${esc(R.politicas)}` : '');
+      (R.politicas ? `<br><br>${esc(R.politicas)}` : '') +
+      `<br><br>Si necesitás cancelar, lo hacés desde esta misma página en <a href="#" class="ok-gestion" onclick="abrirGestion();return false;">Gestionar o cancelar mi reserva</a>, con el teléfono con el que reservaste.`;
   } else {
-    check.textContent = '✕';
+    check.textContent = '✕'; check.classList.remove('bien'); check.classList.add('mal');
     $('ok-titulo').textContent = 'No pudimos confirmar la reserva';
     sub.textContent = (r && r.message) || 'Puede que ese horario se haya ocupado recién. Elegí otro o escribinos por WhatsApp.';
     $('ok-resumen').innerHTML = `<a class="pill-wa" target="_blank" rel="noopener" href="${esc(waLink('¡Hola Fragmentados! Intenté reservar desde la web y no pude. ¿Me ayudan?'))}">Escribinos por WhatsApp →</a>`;
