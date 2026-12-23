@@ -221,8 +221,8 @@
   .ev-nota a{color:var(--brand);text-decoration:none;font-weight:600}
 
   /* Eventos privados */
-  .privado{margin-top:22px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num eb" "num tx";align-items:center;column-gap:18px;text-decoration:none;text-align:left;width:100%;background:rgba(70,8,10,.72);backdrop-filter:blur(10px);border:1.5px solid rgba(var(--brand-rgb),.6);border-radius:20px;padding:20px 22px;transition:background .2s}
-  .privado:hover{background:rgba(85,10,12,.78)}
+  .privado{margin-top:22px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num eb" "num tx";align-items:center;column-gap:18px;text-decoration:none;text-align:left;width:100%;background:var(--surface);backdrop-filter:blur(10px);border:1.5px solid rgba(var(--brand-rgb),.45);border-radius:20px;padding:20px 22px;transition:background .2s}
+  .privado:hover{border-color:rgba(var(--brand-rgb),.8)}
   .privado .num{grid-area:num;text-align:center}
   .privado .eb{grid-area:eb;align-self:end;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
   .privado .num b{display:block;font-size:34px;font-weight:800;color:var(--brand);line-height:1;letter-spacing:-.02em}
@@ -507,17 +507,17 @@ const CONFIG = {
   stats: [ [ICONOS.eventos,'Eventos'], [ICONOS.calendario,'Sáb · Dom · Fer'], ['4,9★','Celalla en Google'] ],
 
   textos: {
-    localesTitulo: '¿Dónde querés tu mesa?',
+    localesTitulo: '¿Dónde preferís reservar?',
     localesSub: 'Elegí el sector que más va con tu plan.',
     personasSub: 'Elegí primero el sector: cada uno tiene su cantidad de personas.',
-    cartaSub: 'Café y pastelería por la mañana y la tarde; sándwiches, focaccias y vinos de la bodega al mediodía y a la noche. Todos los fines de semana.',
+    cartaSub: 'Café y pastelería durante el día; sándwiches, focaccias y vinos de la bodega para almorzar y cenar. Todos los fines de semana.',
     ubicTitulo: 'Dónde estamos',
     ubicSub: 'Dentro de la bodega Celalla Wines, en Las Compuertas, Luján de Cuyo.'
   },
 
   estrella: {
     nombre: 'Jamón & mix de quesos',
-    desc: 'El sándwich insignia de la casa, servido en canasta para comer sobre el pasto. Pedilo con una copa del Icono II, Malbec Gran Reserva 2022 de la bodega.',
+    desc: 'Uno de los más elegidos de la casa. Pedilo con una copa del Icono II, Malbec Gran Reserva 2022 de la bodega.',
     personas: 6,
     foto: 'plato',
     pos: '54% 45%'
